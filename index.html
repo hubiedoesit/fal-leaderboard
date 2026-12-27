@@ -436,6 +436,258 @@ details.mfold{display:none}
   #movers .mvh{display:none}
 }
 </style>
+<style>
+/* design-system pass (draft): spec at /workspace/design-systems/spec.md
+   Tokens. Spacing: one 8px scale with 4px half-steps. Type: 13/15/17/24/30. */
+:root{
+  --sp-05:4px; --sp-10:8px; --sp-15:12px; --sp-20:16px; --sp-30:24px; --sp-40:32px; --sp-50:40px; --sp-60:48px; --sp-80:64px;
+  --fs-caption:13px; --lh-caption:18px;
+  --fs-body:15px; --lh-body:22px;
+  --fs-lead:17px; --lh-lead:24px;
+  --fs-section:24px; --lh-section:32px;
+  --fs-title:30px; --lh-title:36px;
+  --fs-display:40px; --lh-display:48px;
+  --r-bar:4px; --r-control:8px; --r-panel:12px; --r-pill:999px;
+  --c-bg:#11100e; --c-sunken:#161513; --c-surface:#1b1a17; --c-raised:#232220;
+  --c-line:#242320; --c-border:#2a2824; --c-border-strong:#3a3731;
+  --c-text:#f4f1ea; --c-body:#d9d5cd; --c-secondary:#bdb9b1; --c-muted:#9a968e;
+  --c-accent:#e0b766; --c-up:#9fd18b; --c-down:#e08a7a; --c-ok:#9fd39f;
+  --c-inverse:#1a1916;
+  --gutter:32px; --container:1240px;
+}
+
+/* ---------- color roles: one value per role ---------- */
+html,body{background:var(--c-bg);color:var(--c-text)}
+#more{color:var(--c-body)}
+#brief{color:var(--c-body)}
+#ptitle span,#mbar .mt,#more h2,#brief h2,#more .pdn,#more .pdsub,#more .pgv,#more .mvnotes b,#brief ul.take li b,
+#more .t5n,#more .t5v,#more .who .pn,#more .tpt td:nth-child(6),details.fold>summary,#more details.sumfold>summary,
+#more .pgk{color:var(--c-text)}
+#more a.mvwho,#more .tpt td.tpx a,#more .plist a{color:var(--c-body)}
+#more a,#brief a,#more .pdn a{color:var(--c-accent)}
+#more .note,#more .mvh,#more .plist .pm,#more .pdstats .k,#more .pgn,#more .pgd,#more .rcount,#more .rsort,
+#more .who .ph,#more .t5s,#more .t5r,#brief .period,#brief details.slack summary,#jump a,#more h2 .cpy,
+#more .bars .bv,#more .bars .bl,#more .bars .bp,#more .mbv,#more .mbl,#more th,#more .pgv span,
+#more .tpt td:first-child,#more #ranktbl td.rk,#more #ranktbl tr.zero td,#hint,#mlist .mh,#mlist .ft,#mlist .row .n{color:var(--c-muted)}
+#more .t5v{color:var(--c-text)}
+#more .mvt .up{color:var(--c-up)}
+#more .mvt .dn{color:var(--c-down)}
+#brief .share .ok{color:var(--c-ok)}
+#more .pgk{color:var(--c-accent)}
+#more #ranktbl th.sorted{color:var(--c-accent)}
+#more #ranktbl th:hover{color:var(--c-text)}
+#jump a{color:var(--c-secondary)}
+#more h2 .cpy{color:var(--c-secondary)}
+#mlist .row .nm{color:var(--c-text)}
+#mlist .row .vl{color:var(--c-secondary)}
+.toggle button{color:var(--c-muted)}
+.toggle button.on{background:var(--c-text);color:var(--c-inverse)}
+.toggle{background:var(--c-surface)}
+details.fold,#more details.sumfold{background:var(--c-sunken);border-color:var(--c-border)}
+#more .pg{background:var(--c-sunken);border-color:var(--c-line)}
+#brief pre.slacktxt{background:var(--c-surface);border-color:var(--c-border);color:var(--c-body)}
+#more #rsearch,#more .rsort select{background:var(--c-surface);border-color:var(--c-border-strong);color:var(--c-text)}
+#brief .share button{background:var(--c-surface);border-color:var(--c-border-strong);color:var(--c-text)}
+#brief .share button.pri{background:var(--c-text);color:var(--c-inverse);border-color:var(--c-text)}
+#jump a{background:var(--c-surface);border-color:var(--c-border)}
+#jump{background:var(--c-bg);border-bottom-color:var(--c-line)}
+#more th,#more td,#more .t5 li,#mlist .row{border-bottom-color:var(--c-line)}
+#brief ul.take li{border-top-color:var(--c-line)}
+#more .pdstats>div{background:var(--c-surface)}
+#more .pdstats .v{color:var(--c-text)}
+#more .pdx{background:var(--c-raised);border-color:var(--c-border-strong);color:var(--c-body)}
+#more .t5b{background:var(--c-surface)}
+/* chart caption: drawn at 19px on the stage, but too dark (2.9:1). Color only. */
+#stage .foot{color:var(--c-muted)}
+#stage .sub{color:var(--c-muted)}
+
+/* ---------- one container and one gutter (grid) ---------- */
+#ptitle,#chartblock,#brief,#more{max-width:var(--container);margin-left:auto;margin-right:auto;box-sizing:border-box}
+#jump .ji{max-width:var(--container);box-sizing:border-box}
+#ptitle,#brief,#more{padding-left:var(--gutter);padding-right:var(--gutter)}
+#chartblock{padding-left:var(--gutter);padding-right:var(--gutter)}
+#jump .ji{padding-left:var(--gutter);padding-right:var(--gutter)}
+
+/* ---------- type scale outside the fixed chart ---------- */
+#ptitle span{font-size:var(--fs-title);line-height:var(--lh-title);font-weight:500}
+#brief h2{font-size:var(--fs-title);line-height:var(--lh-title);font-weight:500;margin:0 0 var(--sp-10)}
+#brief ul.take li{font-size:var(--fs-lead);line-height:var(--lh-lead)}
+#brief .period{font-size:var(--fs-body);line-height:var(--lh-body);margin:0 0 var(--sp-20)}
+#brief .share button{font-size:var(--fs-body);line-height:var(--lh-body)}
+#brief details.slack summary{font-size:var(--fs-caption);line-height:var(--lh-caption)}
+#brief .share .ok{font-size:var(--fs-caption)}
+#brief pre.slacktxt{font-size:var(--fs-caption);line-height:var(--lh-caption)}
+#jump a{font-size:var(--fs-caption)}
+#more{font-size:var(--fs-body);line-height:var(--lh-body)}
+#more h2{font-size:var(--fs-section);line-height:var(--lh-section);font-weight:500}
+#more p{margin:0 0 var(--sp-15)}
+#more .note,#more .mvh,#more .plist .pm,#more .pdstats .k,#more .pgn,#more .rcount,#more .rsort,#more .rsort select,
+#more h2 .cpy,#more .who .ph{font-size:var(--fs-caption);line-height:var(--lh-caption)}
+#more .pgd{font-size:var(--fs-body);line-height:var(--lh-body)}
+#more table,#more .mvt,#more .tpt,#more .pgl,#more .pdsub,#more .pds,#more details.fold>summary,#more details.sumfold>summary,
+#more .who .pn,#more .t5 li{font-size:var(--fs-body);line-height:var(--lh-body)}
+#more .pgk{font-size:var(--fs-lead);line-height:var(--lh-lead)}
+#more .pgv{font-size:var(--fs-title);line-height:var(--lh-title)}
+#more .pgv span{font-size:var(--fs-body)}
+#more .pdn{font-size:var(--fs-section);line-height:var(--lh-section)}
+#more .pdn a{font-size:var(--fs-body)}
+#more .pdstats .v{font-size:var(--fs-lead);line-height:var(--lh-lead)}
+#more .pdx{font-size:var(--fs-body)}
+#more .bars .bv,#more .bars .bl,#more .bars .bp,#more .mbv,#more .mbl{font-size:var(--fs-caption);line-height:var(--lh-caption)}
+#more #ranktbl th .ar{font-size:var(--fs-caption)}
+#mlist .mh,#hint,#mlist .ft{font-size:var(--fs-caption);line-height:var(--lh-caption)}
+
+/* ---------- spacing outside the fixed chart ---------- */
+#ptitle{padding-top:var(--sp-30);padding-bottom:0}
+#brief{padding-top:var(--sp-20);padding-bottom:var(--sp-10)}
+#more{padding-top:var(--sp-10);padding-bottom:var(--sp-80)}
+#more h2{margin:var(--sp-40) 0 var(--sp-15)}
+#more h2:first-child{margin-top:var(--sp-20)}
+#brief ul.take li{padding:var(--sp-10) 0 var(--sp-10) var(--sp-30)}
+#brief ul.take li:before{top:18px}
+#brief .share{gap:var(--sp-10);margin:var(--sp-15) 0 0}
+#brief .share button{padding:0 var(--sp-20);min-height:44px}
+#brief details.slack{margin:var(--sp-10) 0 0}
+#brief details.slack summary{min-height:44px;display:flex;align-items:center;width:max-content}
+#brief pre.slacktxt{padding:var(--sp-15);border-radius:var(--r-control);margin:var(--sp-10) 0 0}
+#jump .ji{gap:var(--sp-10);padding-top:var(--sp-10);padding-bottom:var(--sp-10)}
+#jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--sp-15);border-radius:var(--r-pill);box-sizing:border-box}
+#more th,#more td{padding:var(--sp-10) var(--sp-15)}
+#more #ranktbl th,#more #ranktbl td{padding-left:var(--sp-10);padding-right:var(--sp-10)}
+#more .who .pw{gap:var(--sp-10)}
+#more .bar{margin-right:var(--sp-10);border-radius:var(--r-bar)}
+#more #ranktbl th .ar{margin-left:var(--sp-05)}
+#more .pd{padding:var(--sp-20)}
+#more .pdh{gap:var(--sp-15)}
+#more .pdn a{margin-left:var(--sp-10)}
+#more .pdstats{gap:var(--sp-10);margin:var(--sp-20) 0 var(--sp-10)}
+#more .pdstats>div{padding:var(--sp-10) var(--sp-15);border-radius:var(--r-control)}
+#more .pdstats .v{margin-top:var(--sp-05)}
+#more .pdgrid{gap:var(--sp-30);margin-top:var(--sp-20)}
+#more .pdsub{margin-bottom:var(--sp-10)}
+#more .bars{gap:var(--sp-10);padding-top:var(--sp-05)}
+#more .bars .bb{border-radius:var(--r-bar) var(--r-bar) 0 0}
+#more .bars .bl{margin-top:var(--sp-05)}
+#more .plist{padding-left:var(--sp-30)}
+#more .plist li{margin:0 0 var(--sp-10);line-height:var(--lh-body)}
+#more .mvgrid{gap:var(--sp-30);margin-top:var(--sp-10)}
+#more .mvnotes{margin-top:var(--sp-20)}
+#more .mvnotes p{margin:0 0 var(--sp-10)}
+#movers .mvt th,#movers .mvt td{padding-left:var(--sp-10);padding-right:var(--sp-10)}
+#more .pgroups{gap:var(--sp-20);margin-top:var(--sp-15)}
+#more .pg{padding:var(--sp-20);border-radius:var(--r-panel)}
+#more .pgv{margin-top:var(--sp-05)}
+#more .pgn{margin-top:var(--sp-05);min-height:40px}
+#more .pgbar{margin:var(--sp-15) 0;border-radius:var(--r-bar)}
+#more .pgbar span{border-radius:var(--r-bar)}
+#more .tpt td.tpn,#more .tpt th:nth-child(3){padding-left:var(--sp-15)}
+#more .t5 li{gap:var(--sp-10);padding:var(--sp-10) 0}
+#more .t5b,#more .t5b span{border-radius:var(--r-bar)}
+#more .rtools{gap:var(--sp-10);margin:var(--sp-10) 0 var(--sp-15)}
+#more #rsearch{padding:0 var(--sp-15);min-height:44px;border-radius:var(--r-control);box-sizing:border-box}
+#more .rsort{gap:var(--sp-10)}
+#more .rsort select{padding:0 var(--sp-10);min-height:44px;border-radius:var(--r-control);font-size:var(--fs-body)}
+details.fold,#more details.sumfold{padding:var(--sp-05) var(--sp-20);border-radius:var(--r-panel);margin:var(--sp-20) 0}
+details.fold>summary,#more details.sumfold>summary{min-height:44px;display:flex;align-items:center;padding:0}
+details.fold[open]>summary{margin-bottom:var(--sp-10)}
+#more h2 .cpy{margin-left:var(--sp-10);padding:0 var(--sp-15);min-height:32px;border-radius:var(--r-pill)}
+#more .mbars{gap:var(--sp-10);padding:var(--sp-10) 0 0;margin:var(--sp-05) 0 var(--sp-20)}
+#more .mbb{border-radius:var(--r-bar) var(--r-bar) 0 0}
+#more .mbv{margin-bottom:var(--sp-05)}
+#more .mbl{margin-top:var(--sp-05)}
+
+/* chart chrome on desktop: toggle is drawn on the stage; keep pill shape on the radius set */
+.toggle,.toggle button{border-radius:var(--r-pill)}
+
+/* focus */
+:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px}
+
+/* ---------- compact and medium (phone, small windows) ---------- */
+@media (max-width:1100px), (max-height:700px){
+  :root{--gutter:16px}
+  #mbar{gap:var(--sp-15);padding:var(--sp-10) max(var(--gutter), env(safe-area-inset-left)) var(--sp-10) max(var(--gutter), env(safe-area-inset-right))}
+  #mbar .mt{font-size:var(--fs-section);line-height:var(--lh-section)}
+  #ctoggle{height:44px;margin:var(--sp-10) var(--gutter) var(--sp-10)}
+  #ctoggle button{height:44px;font-size:var(--fs-body);padding:0 var(--sp-20)}
+  #chartblock{padding-left:0;padding-right:0}
+  #chartblock #frame{margin-top:var(--sp-05)}
+  #hint{padding:0 var(--gutter) var(--sp-05)}
+  #chartblock details.mfold{margin:var(--sp-10) var(--gutter) var(--sp-05)}
+  #mlist{padding:var(--sp-05) var(--sp-05) var(--sp-15)}
+  #mlist .mh{margin:var(--sp-10) 0 var(--sp-05)}
+  #mlist .row{gap:var(--sp-15);padding:var(--sp-10) var(--sp-05);min-height:44px;box-sizing:border-box}
+  #mlist .row .n,#mlist .row .vl{font-size:var(--fs-body)}
+  #mlist .row .nm{font-size:var(--fs-lead)}
+  #mlist .ft{margin-top:var(--sp-15)}
+  #brief{padding-top:var(--sp-20);padding-bottom:var(--sp-10)}
+  #brief h2{font-size:var(--fs-section);line-height:var(--lh-section);margin-bottom:var(--sp-10)}
+  #brief .period{font-size:var(--fs-body);margin:0 0 var(--sp-15)}
+  #brief ul.take li{font-size:var(--fs-body);line-height:var(--lh-body);padding:var(--sp-10) 0 var(--sp-10) var(--sp-20)}
+  #brief ul.take li:before{top:17px}
+  #more{padding-top:var(--sp-10);padding-bottom:var(--sp-60)}
+  #more h2{font-size:var(--fs-section);line-height:var(--lh-section);margin:var(--sp-40) 0 var(--sp-15)}
+  #more table,#more .mvt,#more .tpt{font-size:var(--fs-body)}
+  #more .pdgrid{gap:var(--sp-20)}
+  #more .mvgrid{gap:var(--sp-20)}
+  #more .pgroups{gap:var(--sp-15)}
+  #more .pgn{min-height:0}
+}
+@media (max-width:1000px){
+  #more .pd{padding:var(--sp-15)}
+  #more .pdn{font-size:var(--fs-lead);line-height:var(--lh-lead)}
+}
+@media (max-height:500px) and (orientation:landscape){
+  #mbar{padding-top:var(--sp-05);padding-bottom:var(--sp-05)}
+  #brief{padding-top:var(--sp-15)}
+  #brief ul.take{gap:var(--sp-20)}
+  #brief ul.take li{padding:0}
+  #jump .ji{padding-top:var(--sp-05);padding-bottom:var(--sp-05)}
+}
+@media (max-width:700px){
+  #more table,#more .mvt,#more .tpt{font-size:var(--fs-caption);line-height:var(--lh-caption)}
+  #more th,#more td{padding:var(--sp-10) var(--sp-05)}
+  #more .t5 li{gap:var(--sp-10);font-size:var(--fs-body)}
+  #more .who .pn{font-size:var(--fs-caption)}
+  #more .who .ph{font-size:var(--fs-caption)}
+  #more .who .pw{gap:var(--sp-10)}
+  #more .mbars{gap:var(--sp-05)}
+}
+@media (max-width:560px){
+  #more .tpt tr{column-gap:var(--sp-10);row-gap:var(--sp-05);padding:var(--sp-10) 0}
+  #more .tpt td.tpx{font-size:var(--fs-body);line-height:var(--lh-body)}
+  #more .tpt td.tpn,#more .tpt td.tpd,#more .tpt td:nth-child(6),#more .tpt td.tps{font-size:var(--fs-caption);line-height:var(--lh-caption)}
+  #more .tpt td:nth-child(6){color:var(--c-text)}
+}
+@media (max-width:480px){
+  #mbar{gap:var(--sp-10)}
+  #mbar .mt{font-size:var(--fs-section)}
+  #brief .share button{font-size:var(--fs-body);padding:0 var(--sp-15)}
+  #more .bars{gap:var(--sp-05)}
+  #more .bars .bv{font-size:var(--fs-caption)}
+  #more .tpt th:nth-child(3),#more .tpt td:nth-child(3){padding-left:var(--sp-10)}
+}
+
+/* mfold summary sits in #chartblock, outside #more */
+#chartblock details.fold>summary{font-size:var(--fs-body);line-height:var(--lh-body)}
+#more .pdx{min-height:44px;padding:0 var(--sp-15);border-radius:var(--r-control)}
+/* phone portrait: dense tables keep the 4px half-step so every column stays on screen */
+@media (max-width:700px){
+  #more th,#more td,#more #ranktbl th,#more #ranktbl td,#movers .mvt th,#movers .mvt td{padding-left:var(--sp-05);padding-right:var(--sp-05)}
+}
+/* phone: the chart's .rk rule (width 40px, 24px type) also hits the ranking table's rank cells; reset it there so the table fits 375px screens */
+@media (max-width:700px){
+  #more #ranktbl td.rk{width:auto;font-size:var(--fs-caption)}
+}
+/* phone: keep the rank number in the table flow (the chart's .rk rule makes it absolute, which collapses the # column onto Person) */
+@media (max-width:700px){
+  #more #ranktbl td.rk{position:static}
+  /* dense tables: 4px between columns, none on the outer edges, so every column stays inside the 16px gutter */
+  #more th,#more td,#more #ranktbl th,#more #ranktbl td,#movers .mvt th,#movers .mvt td{padding-left:0;padding-right:0}
+  #more th:not(:last-child),#more td:not(:last-child),#more #ranktbl th:not(:last-child),#more #ranktbl td:not(:last-child),#movers .mvt th:not(:last-child),#movers .mvt td:not(:last-child){padding-right:var(--sp-05)}
+  #more #ranktbl .who .pw{gap:var(--sp-05)}
+  #more #ranktbl .who .pn,#more #ranktbl .who .ph{max-width:104px}
+}
+</style>
 </head><body>
 <div id="mbar"><div class="mt">fal leaderboard</div></div>
 <header id="ptitle"><span>fal leaderboard</span></header>

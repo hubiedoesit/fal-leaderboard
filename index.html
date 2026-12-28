@@ -687,6 +687,21 @@ details.fold[open]>summary{margin-bottom:var(--sp-10)}
   #more #ranktbl .who .pw{gap:var(--sp-05)}
   #more #ranktbl .who .pn,#more #ranktbl .who .ph{max-width:104px}
 }
+
+/* draft: keep two-digit ranks from running under the profile photos on narrow phones */
+#more #ranktbl th:first-child,
+#more #ranktbl td.rk{
+  min-width:28px;
+  white-space:nowrap;
+  box-sizing:content-box;
+}
+@media (max-width:700px){
+  #more #ranktbl th:first-child,
+  #more #ranktbl td.rk{
+    min-width:28px;
+    padding-right:8px;
+  }
+}
 </style>
 </head><body>
 <div id="mbar"><div class="mt">fal leaderboard</div></div>
